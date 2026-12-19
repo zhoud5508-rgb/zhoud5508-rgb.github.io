@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhou Qianrui's Mobile Programming e-Portfolio for SDG 1: No Poverty.">
+  <title>Zhou Qianrui | Mobile Programming e-Portfolio</title>
+  <style>
+    :root { --ink:#241f20; --muted:#655b5c; --paper:#fffaf8; --surface:#fff; --brand:#a91f32; --brand-dark:#741726; --line:#eadbdc; --soft:#f8e9e9; --gold:#efc66b; --shadow:0 16px 42px rgba(64,22,30,.09); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:82px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; }
+    a { color:var(--brand-dark); }
+    a:focus-visible, button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .topbar { position:sticky; top:0; z-index:5; background:rgba(255,250,248,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
+    .nav { max-width:1120px; margin:auto; padding:12px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:var(--brand-dark); font-weight:800; text-decoration:none; white-space:nowrap; }
+    .navlinks { display:flex; flex-wrap:wrap; gap:6px 18px; }
+    .navlinks a { font-size:.92rem; text-decoration:none; color:var(--muted); }
+    .navlinks a:hover { color:var(--brand); }
+    main { overflow:hidden; }
+    .wrap { max-width:1120px; margin:auto; padding:74px 22px; }
+    .hero { background:radial-gradient(circle at 86% 18%,rgba(239,198,107,.38),transparent 23%),linear-gradient(135deg,#fff3f0,#f8e9e9 66%,#fffaf8); }
+    .hero-inner { max-width:1120px; margin:auto; padding:86px 22px 92px; }
+    .eyebrow { color:var(--brand); font-weight:800; text-transform:uppercase; letter-spacing:.13em; font-size:.78rem; }
+    h1 { max-width:850px; margin:12px 0; font-size:clamp(2.5rem,7vw,5.2rem); line-height:1.03; letter-spacing:-.045em; }
+    h2 { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.15; letter-spacing:-.025em; }
+    h3 { margin:0 0 8px; font-size:1.22rem; }
+    .lead { max-width:740px; color:#4e4244; font-size:1.13rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin:24px 0; }
+    .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; color:var(--brand-dark); font-size:.88rem; font-weight:650; }
+    .button { display:inline-block; margin:6px 8px 0 0; padding:11px 17px; border-radius:10px; background:var(--brand); color:white; text-decoration:none; font-weight:750; }
+    .button.secondary { background:white; color:var(--brand-dark); border:1px solid var(--line); }
+    .section-head { max-width:720px; margin-bottom:30px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .card { min-width:0; padding:23px; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
+    .card p { color:var(--muted); margin:12px 0 18px; line-height:1.75; font-size:.98rem; }
+    .card > p strong { color:var(--brand-dark); }
+    .reflection-copy { margin:16px 0 0!important; padding:16px 18px; border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:0 12px 12px 0; background:linear-gradient(135deg,#fff,var(--soft)); color:#4e4244!important; line-height:1.8; font-size:.96rem; box-shadow:0 8px 20px rgba(64,22,30,.055); }
+    .reflection-copy::before { display:block; content:"Reflection"; margin-bottom:6px; color:var(--brand); font-size:.72rem; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    .facts { gap:12px 16px; }
+    .facts dt { align-self:start; padding-top:14px; }
+    .facts dd { min-width:0; line-height:1.75; }
+    .facts dd.reflection-copy { margin:0!important; }
+    .facts dd.reflection-copy::before { display:none; content:""; }
+    .main-reflection { max-width:900px; margin-top:20px!important; padding:24px 28px; font-size:1.08rem!important; }
+    .main-reflection::before { content:"Learning journey"; }
+    .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:10px; }
+    .tag { flex:none; border-radius:999px; background:var(--soft); color:var(--brand-dark); padding:4px 10px; font-size:.76rem; font-weight:800; }
+    .video { width:100%; aspect-ratio:16/9; border:0; border-radius:12px; background:#211d1e; }
+    .todo { padding:12px 14px; border:1px dashed #c5828b; border-radius:10px; background:#fff8f6; color:#65353b!important; font-size:.92rem; }
+    .shot { min-height:126px; display:grid; place-items:center; margin:12px 0; padding:16px; border:1px dashed #c5828b; border-radius:12px; color:var(--muted); background:linear-gradient(135deg,#fff,#fbf1ee); text-align:center; }
+    .shot-image { margin:12px 0; } .shot-image img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; } .shot-image figcaption { margin-top:6px; color:var(--muted); font-size:.85rem; text-align:center; }
+    .project { border-top:5px solid var(--brand); }
+    .facts { display:grid; grid-template-columns:150px 1fr; gap:8px 16px; }
+    .facts dt { color:var(--muted); font-weight:700; }
+    .facts dd { margin:0; }
+    .skill-list { display:flex; flex-wrap:wrap; gap:10px; padding:0; list-style:none; }
+    .skill-list li { padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:white; }
+    .note { border-left:4px solid var(--gold); padding:13px 16px; background:#fff8e8; color:#574a2e; border-radius:0 10px 10px 0; }
+    .resources li { margin:8px 0; }
+    footer { padding:28px 22px; text-align:center; background:#2c2224; color:#fff3f1; }
+    footer a { color:#ffe1a0; }
+    @media (max-width:760px) { .nav { align-items:flex-start; flex-direction:column; gap:5px; } .navlinks { gap:5px 14px; } .grid { grid-template-columns:1fr; } .hero-inner { padding-top:64px; } .wrap { padding-top:54px; padding-bottom:54px; } .facts { grid-template-columns:1fr; gap:2px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">ZQ · e-Portfolio</a>
+      <div class="navlinks">
+        <a href="#home">Home</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Mobile Programming · 2213</div>
+        <h1>Learning to build useful mobile experiences.</h1>
+        <p class="lead">I am Zhou Qianrui, a Mobile Programming / Mobile Application Programming student. This portfolio follows my work from interface design and navigation to data persistence and connected Android features.</p>
+        <div class="chips"><span class="chip">Matric: A214534</span><span class="chip">Instructor: Dr Norizal Abdullah</span><span class="chip">SDG 1 · No Poverty</span></div>
+        <p><strong>My SDG focus:</strong> Cheng Bookkeeping supports everyday financial awareness by helping users record income and expenses and review their balance.</p>
+        <a class="button" href="#projects">Explore projects</a><a class="button secondary" href="#labs">View lab journey</a>
+        <p class="note">Selected work from Labs 1–5 and Projects 1–2 in Mobile Programming (2213).</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="labs">
+      <div class="section-head"><div class="eyebrow">Coursework</div><h2>Labs 1–5</h2><p>Each lab card needs its own Unlisted YouTube video, a clear screenshot, and a 2–3 sentence personal reflection.</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-top"><h3>Lab 1 · User Interface</h3><span class="tag">UI</span></div><p>Introduce the first interface work and the main design choices made for the app.</p><iframe class="video" src="https://www.youtube.com/embed/-Wvzjk3crpc" title="Lab 1 UI demonstration" loading="lazy" allowfullscreen></iframe><p class="reflection-copy">Building the FitTrack dashboard taught me to organize wellness information so users can understand it at a glance. I used clear headings, progress feedback, and separate activity cards to make steps, calories, and active time easy to scan. This lab helped me see how layout and visual hierarchy shape the usability of an app.</p></article>
+        <article class="card"><div class="card-top"><h3>Lab 2 · Interaction</h3><span class="tag">Interaction</span></div><p>Show how user actions change the app state and produce a useful response.</p><iframe class="video" src="https://www.youtube.com/embed/qsAZEeiGFmQ" title="Lab 2 interaction demonstration" loading="lazy" allowfullscreen></iframe><p class="reflection-copy">In this lab, I worked on making the bookkeeping screen respond clearly to user actions. Showing the balance, income, expenses, recent transactions, and an obvious add-transaction action helped me connect interaction design with everyday tasks. I learned that useful feedback and a simple flow can make financial records easier to manage.</p></article>
+        <article class="card"><div class="card-top"><h3>Lab 3 · Material Design</h3><span class="tag">Material Design</span></div><p>Present the Material components and visual patterns used in the mobile interface.</p><iframe class="video" src="https://www.youtube.com/embed/jiDe9s2abmM" title="Lab 3 Material Design demonstration" loading="lazy" allowfullscreen></iframe><p class="reflection-copy">Applying Material Design helped me create a more consistent visual language for Cheng Bookkeeping. I used a coordinated green palette, readable text hierarchy, and reusable cards to distinguish the balance and transaction information. This lab taught me that consistent components make an interface easier to learn and maintain.</p></article>
+        <article class="card"><div class="card-top"><h3>Lab 4 · Navigation</h3><span class="tag">Navigation</span></div><p>Demonstrate the screen flow and how a user moves between related tasks.</p><iframe class="video" src="https://www.youtube.com/embed/z5FLGYykQag" title="Lab 4 navigation demonstration" loading="lazy" allowfullscreen></iframe><p class="reflection-copy">This lab helped me think about navigation as a connected journey rather than a set of separate screens. I organized the bookkeeping flow so users can move from the overview to transaction tasks and return without losing context. I learned that clear routes and predictable back navigation are important parts of a usable app.</p></article>
+        <article class="card"><div class="card-top"><h3>Lab 5 · Room</h3><span class="tag">Persistence</span></div><p>Show how Room stores and retrieves app data on the device.</p><iframe class="video" src="https://www.youtube.com/embed/2qvZc_Bsmzw" title="Lab 5 Room demonstration" loading="lazy" allowfullscreen></iframe><p class="reflection-copy">Working with Room introduced me to structured local data storage for an Android app. Defining transaction data and using database access methods helped me understand how the UI can load and update saved records instead of relying only on temporary screen state. This lab showed me why local persistence matters when users expect their information to remain available after closing the app.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects" style="background:#fff4f1;max-width:none">
+      <div style="max-width:1120px;margin:auto">
+        <div class="section-head"><div class="eyebrow">Major work</div><h2>Projects</h2><p>Project video embeds must use YouTube's embed URL format. The repository links below point to the currently created GitHub repositories.</p></div>
+        <div class="grid">
+          <article class="card project"><div class="card-top"><h3>Project 1 · Cheng Bookkeeping</h3><span class="tag">SDG 1</span></div><p><strong>Problem statement:</strong> Keeping track of everyday income and expenses can be difficult when records are scattered. Cheng Bookkeeping gives users one place to enter transactions and review income, expenses, and remaining balance.</p><iframe class="video" src="https://www.youtube.com/embed/8gamULHFzls" title="Project 1 video-stimulated recall" loading="lazy" allowfullscreen></iframe><dl class="facts"><dt>Google Drive</dt><dd><a href="https://drive.google.com/drive/folders/1TKjV-5furL_oQEFv5eLYCOTZ2C0Wf7qe?usp=sharing">Project 1 files</a></dd><dt>GitHub</dt><dd><a href="https://github.com/zhoud5508-rgb/A214534_ZHOUQIANRUI_DrNorizalAbdullah_Project1">Project 1 repository</a></dd><dt>Lessons learned</dt><dd class="reflection-copy">Building Cheng Bookkeeping taught me to turn a broad financial awareness goal into practical features: recording income and expenses, reviewing totals, and opening transaction details. I learned to organize Compose screens around shared ViewModel state and persist transactions with Room, while connecting features such as receipt text recognition and live exchange rates. The project showed me that each technical feature should support a clear user task.</dd></dl><p class="reflection-copy">Preparing and presenting Project 1 helped me explain how Cheng Bookkeeping relates to SDG 1 through everyday money tracking. I also learned to describe how receipt capture, exchange-rate information, and saved transactions fit into one user experience. This project improved my confidence in building and presenting an Android application.</p></article>
+          <article class="card project"><div class="card-top"><h3>Project 2 · Cheng Bookkeeping</h3><span class="tag">Room · API · Sensor · Cloud</span></div><p><strong>Problem statement:</strong> Personal finance records can be less useful when they are hard to maintain or disconnected from timely information. Project 2 extends Cheng Bookkeeping with persistent local data, cloud integration, live API data, and camera-based input.</p><iframe class="video" src="https://www.youtube.com/embed/tnH4hhhPWnQ" title="Project 2 video-stimulated recall" loading="lazy" allowfullscreen></iframe><dl class="facts"><dt>GitHub</dt><dd><a href="https://github.com/zhoud5508-rgb/A214534_ZHOUQIANRUI_DrNorizalAbdullah_Project2">Project 2 repository</a></dd><dt>Lessons learned</dt><dd class="reflection-copy">While building Project 2, I encountered code errors, version incompatibilities, and failures when trying to run the app. The hardest part was knowing which file or layer to change; tracing a feature from the Compose screen through the ViewModel to the data layer is a skill I am still improving. I learned to check Gradle, SDK, and library versions together and to investigate one error at a time instead of changing several files at once.</dd></dl><p class="reflection-copy">Preparing and presenting Project 2 helped me explain how the app features address everyday budgeting needs while meeting the project technical goals. I learned to trace how a transaction moves through the interface, Room, and Firestore, and how camera and API features add context. This process made me more confident in discussing implementation decisions and areas I can continue to improve.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="reflection">
+      <div class="section-head"><div class="eyebrow">Learning journey</div><h2>Reflection</h2></div>
+      <p class="lead reflection-copy main-reflection">During Project 2, I ran into code errors, version incompatibilities, and repeated failures when trying to run the app. At first, I was unsure which file or layer needed to change, so debugging took longer than expected. I learned to trace a feature from the Compose screen through the ViewModel to the data layer, and to check Gradle, SDK, and library versions together before making changes. These difficulties helped me understand how Room, Firestore, a REST API, and camera-based receipt recognition fit into Cheng Bookkeeping and its SDG 1 goal of supporting everyday financial awareness.</p>
+      <p class="todo">Review the wording and adjust any details to match your final implementation and experience.</p>
+    </section>
+
+    <section class="wrap" id="skills" style="background:#fff4f1;max-width:none">
+      <div style="max-width:1120px;margin:auto"><div class="section-head"><div class="eyebrow">Tools and practice</div><h2>Skills &amp; Tech Stack</h2><p>Technologies evidenced by the Project 1 source archive; revise this list to match what you can confidently explain.</p></div>
+        <ul class="skill-list"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Navigation Compose</li><li>ViewModel</li><li>Room</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>REST APIs</li><li>Frankfurter API</li><li>Camera permission and capture</li><li>Google ML Kit Text Recognition</li><li>Git &amp; GitHub</li></ul>
+      </div>
+    </section>
+
+    <section class="wrap" id="resources">
+      <div class="section-head"><div class="eyebrow">References</div><h2>Resources &amp; Acknowledgements</h2><p>Use the official documentation and service references relevant to the features included in the final app.</p></div>
+      <ul class="resources">
+        <li><a href="https://developer.android.com/develop/ui/compose">Android Jetpack Compose documentation</a></li>
+        <li><a href="https://developer.android.com/training/data-storage/room">Android Room documentation</a></li>
+        <li><a href="https://firebase.google.com/docs/firestore">Firebase Cloud Firestore documentation</a></li>
+        <li><a href="https://firebase.google.com/docs/auth/android/anonymous-auth">Firebase anonymous authentication</a></li>
+        <li><a href="https://developers.google.com/ml-kit/vision/text-recognition/v2/android">Google ML Kit Text Recognition</a></li>
+        <li><a href="https://frankfurter.dev/">Frankfurter exchange-rate API</a></li>
+      </ul>
+      <p><strong>AI assistance acknowledgement:</strong> AI assistance was used to help draft portfolio structure and wording. I will verify the technical descriptions, links, and final content and ensure the reflections represent my own work and learning.</p>
+    </section>
+    
+  </main>
+  <footer><p>© 2026 Zhou Qianrui · A214534 · Mobile Programming / Mobile Application Programming</p><p><a href="https://github.com/zhoud5508-rgb/A214534_ZHOUQIANRUI_DrNorizalAbdullah_Project2">Project 2 GitHub repository</a></p></footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
